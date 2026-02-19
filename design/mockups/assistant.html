@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Voice Assistant - Sevak</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app-container has-bottom-nav">
+    <!-- Page Header -->
+    <header class="page-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1>Voice Assistant</h1>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Assistant Content -->
+    <div class="assistant-container">
+      <!-- Voice Button -->
+      <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">
+        🎤
+      </button>
+
+      <!-- Voice Status -->
+      <p class="voice-status" id="voice-status">Tap to speak</p>
+
+      <!-- AI Info Card -->
+      <div class="ai-summary-card mb-lg">
+        <div class="ai-summary-header">
+          <span>✨</span>
+          <span>AI-Powered Voice Assistant</span>
+        </div>
+        <p class="ai-summary-content">
+          Speak naturally to search documents, set reminders, or get document summaries. Sevak understands context and can help you find what you need quickly.
+        </p>
+      </div>
+
+      <!-- Sample Commands -->
+      <div class="sample-commands">
+        <h3>💬 Try saying...</h3>
+        <div class="command-list" id="command-list">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Recent Commands -->
+      <div class="card mt-lg">
+        <div class="card-header">
+          <h3 class="card-title">🕐 Recent Commands</h3>
+        </div>
+        <div class="doc-list">
+          <div class="doc-item">
+            <div class="doc-thumb">🔍</div>
+            <div class="doc-info">
+              <div class="doc-title">"Show my insurance documents"</div>
+              <div class="doc-meta">2 hours ago</div>
+            </div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-thumb">📋</div>
+            <div class="doc-info">
+              <div class="doc-title">"What's expiring this month?"</div>
+              <div class="doc-meta">Yesterday</div>
+            </div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-thumb">📤</div>
+            <div class="doc-info">
+              <div class="doc-title">"Share my driving license"</div>
+              <div class="doc-meta">2 days ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Voice Modal -->
+    <div class="modal-overlay" id="voice-modal">
+      <div class="modal voice-modal">
+        <div class="voice-modal-icon">🎤</div>
+        <h2 class="modal-title">Listening...</h2>
+        <div class="voice-waves">
+          <div class="voice-wave"></div>
+          <div class="voice-wave"></div>
+          <div class="voice-wave"></div>
+          <div class="voice-wave"></div>
+          <div class="voice-wave"></div>
+        </div>
+        <p class="modal-message">Speak now or tap to cancel</p>
+        <button class="btn btn-secondary btn-block" onclick="toggleVoice()">
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="add.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Add</span>
+      </a>
+      <a href="assistant.html" class="nav-item active">
+        <span class="nav-icon">🎤</span>
+        <span>Assistant</span>
+      </a>
+      <a href="reminders.html" class="nav-item">
+        <span class="nav-icon">🔔</span>
+        <span>Reminders</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- One-time theme reset -->
+  <script>
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

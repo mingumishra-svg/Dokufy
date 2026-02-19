@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Search Results - Sevak</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Page Header -->
+    <header class="page-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1>Search Results</h1>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Search Bar -->
+    <div style="padding: var(--spacing-md); border-bottom: 1px solid var(--border-light);">
+      <div class="search-bar">
+        <span>🔍</span>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search documents..."
+          onkeypress="handleSearch(event)"
+        >
+        <button class="icon-btn" onclick="clearSearch()" title="Clear">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Query Display -->
+    <div class="search-results-header">
+      <p class="search-query" id="search-query-display">
+        Showing results for "<strong>passport</strong>"
+      </p>
+    </div>
+
+    <!-- Search Results -->
+    <div class="search-results">
+      <div class="doc-list" id="search-results-container">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Search Tips -->
+    <div class="card" style="margin: var(--spacing-md);">
+      <h3 class="card-title mb-md">💡 Search Tips</h3>
+      <ul style="color: var(--text-secondary); font-size: 0.875rem; padding-left: var(--spacing-lg); line-height: 1.8;">
+        <li>Search by document name, category, or content</li>
+        <li>Try searching for "insurance", "passport", "tax"</li>
+        <li>Use the voice assistant for hands-free search</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- One-time theme reset -->
+  <script>
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+  <script>
+    // Pre-fill search input with query param
+    document.addEventListener('DOMContentLoaded', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const query = urlParams.get('q');
+      const searchInput = document.getElementById('search-input');
+      if (query && searchInput) {
+        searchInput.value = query;
+      }
+    });
+
+    function clearSearch() {
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Sevak - AI Document Assistant</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app-container has-bottom-nav">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-content">
+        <div class="logo">
+          <div class="logo-icon">S</div>
+          <span>Sevak</span>
+        </div>
+
+        <div class="search-bar">
+          <span>🔍</span>
+          <input
+            type="text"
+            id="home-search-input"
+            placeholder="Search documents..."
+            onkeypress="handleSearch(event)"
+          >
+          <button class="icon-btn" onclick="handleSearch({type:'click'})" title="Search">
+            🎤
+          </button>
+        </div>
+
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+          <span class="sun-icon">☀️</span>
+          <span class="moon-icon">🌙</span>
+        </button>
+
+        <a href="add.html" class="icon-btn primary" title="Add document">
+          ➕
+        </a>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
+        📊 Dashboard
+      </button>
+      <button class="tab" data-tab="search" onclick="switchTab('search')">
+        🔍 Search
+      </button>
+    </div>
+
+    <!-- Tab Panels -->
+    <div class="tab-panels">
+      <!-- Dashboard Panel -->
+      <div class="tab-panel active" id="dashboard-panel">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value" id="total-docs">0</div>
+            <div class="kpi-label">Total Docs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" id="expiring-docs">0</div>
+            <div class="kpi-label">Expiring Soon</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" id="categories-count">0</div>
+            <div class="kpi-label">Categories</div>
+          </div>
+        </div>
+
+        <!-- Expiring Documents Section -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">⚠️ Expiring Soon</h2>
+              <p class="card-subtitle">Documents requiring attention</p>
+            </div>
+            <a href="reminders.html" class="btn btn-sm btn-outline">View All</a>
+          </div>
+          <div class="doc-list" id="expiring-list">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card mt-lg">
+          <h2 class="card-title mb-md">⚡ Quick Actions</h2>
+          <div class="action-buttons">
+            <a href="add.html" class="btn btn-primary">
+              📸 Scan Document
+            </a>
+            <a href="assistant.html" class="btn btn-secondary">
+              🎤 Voice Assistant
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Panel -->
+      <div class="tab-panel" id="search-panel">
+        <div class="card">
+          <div class="form-group">
+            <div class="search-bar" style="margin-bottom: var(--spacing-md);">
+              <span>🔍</span>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Search by name, category, or content..."
+                onkeypress="handleSearch(event)"
+              >
+            </div>
+            <button class="btn btn-primary btn-block" onclick="handleSearch({type:'click'})">
+              Search Documents
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Results -->
+        <div class="mt-lg">
+          <h3 class="card-title mb-md">📄 Recent Documents</h3>
+          <div class="doc-list" id="quick-results">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="add.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Add</span>
+      </a>
+      <a href="assistant.html" class="nav-item">
+        <span class="nav-icon">🎤</span>
+        <span>Assistant</span>
+      </a>
+      <a href="reminders.html" class="nav-item">
+        <span class="nav-icon">🔔</span>
+        <span>Reminders</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- One-time theme reset to ensure dark theme is default -->
+  <script>
+    // Reset old theme cache to ensure dark theme takes effect
+    if (localStorage.getItem('sevak_theme') === '"light"' || localStorage.getItem('sevak_theme') === 'light') {
+      localStorage.removeItem('sevak_theme');
+    }
+    // Clear any old theme version cache
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

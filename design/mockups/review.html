@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Review Document - Sevak</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Page Header -->
+    <header class="page-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1>Review Document</h1>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Review Content -->
+    <div class="review-container">
+      <!-- Image Preview -->
+      <div class="preview-image">
+        📄
+      </div>
+
+      <!-- Image Actions -->
+      <div class="action-buttons mb-lg">
+        <button class="btn btn-secondary" onclick="retakePhoto()">
+          🔄 Retake
+        </button>
+        <button class="btn btn-secondary" onclick="cropImage()">
+          ✂️ Crop
+        </button>
+      </div>
+
+      <!-- OCR Section -->
+      <div class="ocr-section">
+        <div class="ocr-header">
+          <span class="ocr-title">📝 Extracted Text (OCR)</span>
+          <span class="ocr-badge">✓ Processed</span>
+        </div>
+        <textarea
+          class="form-input form-textarea"
+          id="ocr-text"
+          placeholder="Extracted text will appear here..."
+          rows="8"
+        >INSURANCE POLICY CERTIFICATE
+
+Policy Number: INS-2024-78542
+Policy Type: Comprehensive Car Insurance
+
+Insured: Amit Kumar
+Vehicle: Honda City VX CVT
+Registration: MH-02-AB-1234
+
+Coverage Period:
+Start Date: 01/01/2024
+End Date: 31/12/2024
+
+Sum Insured: ₹8,50,000
+Premium Paid: ₹12,500
+
+This certificate confirms that the above vehicle is insured under our comprehensive motor insurance policy.</textarea>
+        <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: var(--spacing-sm);">
+          You can edit the extracted text if needed
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-lg">
+        <a href="categorize.html" class="btn btn-primary btn-block btn-lg">
+          Continue to Categorize →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- One-time theme reset -->
+  <script>
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+  <script>
+    function retakePhoto() {
+      window.location.href = 'scan.html';
+    }
+
+    function cropImage() {
+      alert('Crop feature will open image editor');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Categorize Document - Sevak</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Page Header -->
+    <header class="page-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1>Categorize Document</h1>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Categorize Content -->
+    <div style="padding: var(--spacing-md);">
+      <!-- AI Auto-Suggest Toggle -->
+      <div class="toggle-wrapper mb-lg">
+        <div>
+          <div class="toggle-label">✨ AI Auto-Suggest</div>
+          <div class="toggle-description">Automatically classify document using AI</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="ai-auto-toggle" onchange="toggleAIAuto()" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- AI Processing Indicator -->
+      <div class="ai-processing mb-lg" id="ai-processing">
+        <div class="ai-dots">
+          <div class="ai-dot"></div>
+          <div class="ai-dot"></div>
+          <div class="ai-dot"></div>
+        </div>
+        <span>AI is analyzing your document...</span>
+      </div>
+
+      <!-- AI Result -->
+      <div class="card mb-lg hidden" id="ai-result">
+        <div class="ai-summary-header">
+          <span>✅</span>
+          <span>AI Classification Complete</span>
+        </div>
+        <p class="ai-summary-content">
+          Document identified as <strong>Car Insurance Policy</strong>. Fields have been automatically filled based on extracted information.
+        </p>
+      </div>
+
+      <!-- Manual AI Button -->
+      <button class="btn btn-outline btn-block mb-lg" onclick="runAIClassification()">
+        🤖 Run AI Suggestion
+      </button>
+
+      <!-- Form Fields -->
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label" for="doc-title">Document Title *</label>
+          <input
+            type="text"
+            class="form-input"
+            id="doc-title"
+            placeholder="Enter document title"
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="doc-category">Category *</label>
+          <select class="form-input form-select" id="doc-category">
+            <option value="">Select category</option>
+            <!-- Options populated by JavaScript -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="doc-expiry">Expiry Date</label>
+          <input
+            type="date"
+            class="form-input"
+            id="doc-expiry"
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="doc-reminder">Reminder Before Expiry</label>
+          <select class="form-input form-select" id="doc-reminder">
+            <option value="">No reminder</option>
+            <option value="7">7 days before</option>
+            <option value="15">15 days before</option>
+            <option value="30">30 days before</option>
+            <option value="60">60 days before</option>
+            <option value="90">90 days before</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="doc-notes">Notes (Optional)</label>
+          <textarea
+            class="form-input form-textarea"
+            id="doc-notes"
+            placeholder="Add any additional notes..."
+            rows="3"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Save Button -->
+      <button class="btn btn-primary btn-block btn-lg mt-lg" onclick="saveDocument()">
+        💾 Save Document
+      </button>
+    </div>
+  </div>
+
+  <!-- One-time theme reset -->
+  <script>
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

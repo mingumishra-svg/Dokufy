@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <title>Scan Document - Sevak</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    body {
+      background-color: #000;
+    }
+    .scan-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .scan-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-md);
+      background: transparent;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .scan-header .back-btn {
+      color: white;
+      background-color: rgba(255,255,255,0.2);
+    }
+    .scan-header h1 {
+      color: white;
+      font-size: 1.125rem;
+    }
+    .flash-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    .scan-instructions {
+      position: absolute;
+      bottom: 200px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.875rem;
+      text-align: center;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="scan-container">
+    <!-- Scan Header -->
+    <header class="scan-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1>Scan Document</h1>
+      <button class="flash-btn" id="flash-btn" onclick="toggleFlash()">⚡</button>
+    </header>
+
+    <!-- Camera Preview -->
+    <div class="camera-preview">
+      <div class="camera-frame">
+        <div class="camera-frame-icon">📄</div>
+        <span>Position document here</span>
+      </div>
+    </div>
+
+    <!-- Scan Instructions -->
+    <div class="scan-instructions">
+      Align document edges with the frame
+    </div>
+
+    <!-- Camera Controls -->
+    <div class="camera-controls">
+      <button class="camera-action-btn" onclick="openGallery()" title="Gallery">
+        🖼️
+      </button>
+      <button class="capture-btn" id="capture-btn" onclick="capturePhoto()" title="Capture">
+        📸
+      </button>
+      <button class="camera-action-btn" onclick="toggleCamera()" title="Switch Camera">
+        🔄
+      </button>
+    </div>
+  </div>
+
+  <!-- One-time theme reset -->
+  <script>
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+  <script>
+    let flashOn = false;
+    let frontCamera = false;
+
+    function toggleFlash() {
+      flashOn = !flashOn;
+      const flashBtn = document.getElementById('flash-btn');
+      if (flashOn) {
+        flashBtn.style.backgroundColor = 'rgba(255, 193, 7, 0.8)';
+      } else {
+        flashBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
+      }
+    }
+
+    function toggleCamera() {
+      frontCamera = !frontCamera;
+      // In real app, this would switch between front and back camera
+      alert(frontCamera ? 'Switched to front camera' : 'Switched to back camera');
+    }
+  </script>
+</body>
+</html>

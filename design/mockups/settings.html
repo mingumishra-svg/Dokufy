@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Settings - Sevak</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app-container has-bottom-nav">
+    <!-- Page Header -->
+    <header class="page-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1>Settings</h1>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Settings Content -->
+    <div class="settings-container">
+      <!-- Appearance Section -->
+      <div class="settings-section">
+        <h3 class="settings-section-title">Appearance</h3>
+        <div class="settings-list">
+          <div class="settings-item" onclick="toggleTheme()">
+            <div class="settings-icon">🌓</div>
+            <div class="settings-content">
+              <div class="settings-label">Theme</div>
+              <div class="settings-desc">Switch between light and dark mode</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Section -->
+      <div class="settings-section">
+        <h3 class="settings-section-title">🔒 Security</h3>
+        <div class="settings-list">
+          <div class="settings-item" onclick="openBiometric()">
+            <div class="settings-icon">👆</div>
+            <div class="settings-content">
+              <div class="settings-label">Biometric Lock</div>
+              <div class="settings-desc">Use fingerprint or face to unlock</div>
+            </div>
+            <label class="toggle" onclick="event.stopPropagation()">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-item" onclick="openPIN()">
+            <div class="settings-icon">🔢</div>
+            <div class="settings-content">
+              <div class="settings-label">PIN Lock</div>
+              <div class="settings-desc">Set a 4-digit PIN for backup access</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+          <div class="settings-item" onclick="openAutoLock()">
+            <div class="settings-icon">⏱️</div>
+            <div class="settings-content">
+              <div class="settings-label">Auto-Lock</div>
+              <div class="settings-desc">Lock after 5 minutes of inactivity</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Section -->
+      <div class="settings-section">
+        <h3 class="settings-section-title">🤖 AI Settings</h3>
+        <div class="settings-list">
+          <div class="settings-item">
+            <div class="settings-icon">✨</div>
+            <div class="settings-content">
+              <div class="settings-label">AI Auto-Classification</div>
+              <div class="settings-desc">Automatically categorize new documents</div>
+            </div>
+            <label class="toggle" onclick="event.stopPropagation()">
+              <input type="checkbox" id="settings-ai-auto" checked onchange="toggleSetting('sevak_ai_auto', this.checked)">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-item">
+            <div class="settings-icon">📝</div>
+            <div class="settings-content">
+              <div class="settings-label">OCR Language</div>
+              <div class="settings-desc">English, Hindi + 10 more</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+          <div class="settings-item">
+            <div class="settings-icon">🎤</div>
+            <div class="settings-content">
+              <div class="settings-label">Voice Recognition</div>
+              <div class="settings-desc">Improve voice assistant accuracy</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Section -->
+      <div class="settings-section">
+        <h3 class="settings-section-title">📁 Data & Storage</h3>
+        <div class="settings-list">
+          <div class="settings-item" onclick="openBackup()">
+            <div class="settings-icon">☁️</div>
+            <div class="settings-content">
+              <div class="settings-label">Backup & Sync</div>
+              <div class="settings-desc">Google Drive backup enabled</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+          <div class="settings-item" onclick="openStorage()">
+            <div class="settings-icon">💾</div>
+            <div class="settings-content">
+              <div class="settings-label">Storage</div>
+              <div class="settings-desc">128 MB used</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+          <div class="settings-item" onclick="exportAll()">
+            <div class="settings-icon">📤</div>
+            <div class="settings-content">
+              <div class="settings-label">Export All Data</div>
+              <div class="settings-desc">Download all documents as ZIP</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy Section -->
+      <div class="settings-section">
+        <h3 class="settings-section-title">🔐 Privacy & Permissions</h3>
+        <div class="settings-list">
+          <a href="permissions.html" class="settings-item">
+            <div class="settings-icon">📋</div>
+            <div class="settings-content">
+              <div class="settings-label">App Permissions</div>
+              <div class="settings-desc">Camera, storage, notifications</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </a>
+          <div class="settings-item" onclick="openPrivacy()">
+            <div class="settings-icon">📜</div>
+            <div class="settings-content">
+              <div class="settings-label">Privacy Policy</div>
+              <div class="settings-desc">How we handle your data</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div class="settings-section">
+        <h3 class="settings-section-title">ℹ️ About</h3>
+        <div class="settings-list">
+          <div class="settings-item">
+            <div class="settings-icon">📱</div>
+            <div class="settings-content">
+              <div class="settings-label">App Version</div>
+              <div class="settings-desc">1.0.0 (Build 100)</div>
+            </div>
+          </div>
+          <div class="settings-item" onclick="openHelp()">
+            <div class="settings-icon">❓</div>
+            <div class="settings-content">
+              <div class="settings-label">Help & Support</div>
+              <div class="settings-desc">FAQs and contact support</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+          <div class="settings-item" onclick="rateApp()">
+            <div class="settings-icon">⭐</div>
+            <div class="settings-content">
+              <div class="settings-label">Rate Sevak</div>
+              <div class="settings-desc">Love the app? Leave a review!</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="settings-section">
+        <h3 class="settings-section-title" style="color: var(--danger);">⚠️ Danger Zone</h3>
+        <div class="settings-list">
+          <div class="settings-item" onclick="clearData()">
+            <div class="settings-icon" style="background-color: var(--danger-bg); color: var(--danger);">🗑️</div>
+            <div class="settings-content">
+              <div class="settings-label" style="color: var(--danger);">Clear All Data</div>
+              <div class="settings-desc">Delete all documents and settings</div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="add.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Add</span>
+      </a>
+      <a href="assistant.html" class="nav-item">
+        <span class="nav-icon">🎤</span>
+        <span>Assistant</span>
+      </a>
+      <a href="reminders.html" class="nav-item">
+        <span class="nav-icon">🔔</span>
+        <span>Reminders</span>
+      </a>
+      <a href="settings.html" class="nav-item active">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- One-time theme reset -->
+  <script>
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+  <script>
+    function openBiometric() {
+      alert('Biometric settings will open');
+    }
+
+    function openPIN() {
+      alert('PIN setup will open');
+    }
+
+    function openAutoLock() {
+      alert('Auto-lock timing settings will open');
+    }
+
+    function openBackup() {
+      alert('Backup settings will open');
+    }
+
+    function openStorage() {
+      alert('Storage management will open');
+    }
+
+    function exportAll() {
+      alert('Exporting all data as ZIP...');
+    }
+
+    function openPrivacy() {
+      alert('Privacy policy will open');
+    }
+
+    function openHelp() {
+      alert('Help & Support page will open');
+    }
+
+    function rateApp() {
+      alert('Play Store page will open');
+    }
+
+    function clearData() {
+      if (confirm('Are you sure you want to delete all data? This action cannot be undone.')) {
+        localStorage.clear();
+        alert('All data has been cleared');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

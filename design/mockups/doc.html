@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Document Details - Sevak</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Page Header -->
+    <header class="page-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1 id="doc-detail-title">Document</h1>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Document Detail Content -->
+    <div class="doc-detail-container">
+      <!-- Document Preview -->
+      <div class="doc-preview-large" id="doc-detail-icon">
+        📄
+      </div>
+
+      <!-- Document Info -->
+      <div class="card mb-lg">
+        <div class="flex justify-between items-center mb-md">
+          <span style="font-size: 0.875rem; color: var(--text-secondary);">Category</span>
+          <span class="doc-badge success" id="doc-detail-category">Identity</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span style="font-size: 0.875rem; color: var(--text-secondary);">Expiry Date</span>
+          <span style="font-weight: 500;" id="doc-detail-expiry">15 Mar 2024</span>
+        </div>
+      </div>
+
+      <!-- AI Summary Card -->
+      <div class="ai-summary-card">
+        <div class="ai-summary-header">
+          <span>🤖</span>
+          <span>AI Summary</span>
+        </div>
+        <p class="ai-summary-content" id="doc-detail-summary">
+          Indian Passport issued to John Doe. Passport number: A1234567. Valid for international travel. Contains emergency contact information.
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-secondary" onclick="shareDocument()">
+          📤 Share
+        </button>
+        <button class="btn btn-secondary" onclick="exportDocument()">
+          📥 Export PDF
+        </button>
+        <button class="btn btn-secondary" onclick="editDocument()">
+          ✏️ Edit
+        </button>
+        <button class="btn btn-danger" onclick="showModal('delete-modal')">
+          🗑️ Delete
+        </button>
+      </div>
+
+      <!-- Related Actions -->
+      <div class="card mt-lg">
+        <h3 class="card-title mb-md">⚡ Quick Actions</h3>
+        <div class="doc-list">
+          <div class="doc-item" onclick="setReminder()">
+            <div class="doc-thumb">🔔</div>
+            <div class="doc-info">
+              <div class="doc-title">Set Reminder</div>
+              <div class="doc-meta">Get notified before expiry</div>
+            </div>
+            <span class="doc-arrow">›</span>
+          </div>
+          <div class="doc-item" onclick="viewOCR()">
+            <div class="doc-thumb">📝</div>
+            <div class="doc-info">
+              <div class="doc-title">View Extracted Text</div>
+              <div class="doc-meta">OCR content from this document</div>
+            </div>
+            <span class="doc-arrow">›</span>
+          </div>
+          <div class="doc-item" onclick="findSimilar()">
+            <div class="doc-thumb">🔍</div>
+            <div class="doc-info">
+              <div class="doc-title">Find Similar Documents</div>
+              <div class="doc-meta">Documents in same category</div>
+            </div>
+            <span class="doc-arrow">›</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="delete-modal">
+      <div class="modal">
+        <div class="modal-icon danger">🗑️</div>
+        <h2 class="modal-title">Delete Document?</h2>
+        <p class="modal-message">
+          This action cannot be undone. The document and all associated data will be permanently removed.
+        </p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="hideModal('delete-modal')">
+            Cancel
+          </button>
+          <button class="btn btn-danger" onclick="confirmDelete()">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OCR Modal -->
+    <div class="modal-overlay" id="ocr-modal">
+      <div class="modal" style="max-height: 80vh; overflow-y: auto;">
+        <h2 class="modal-title" style="text-align: left; margin-bottom: var(--spacing-md);">📝 Extracted Text</h2>
+        <div style="background: var(--bg-tertiary); padding: var(--spacing-md); border-radius: var(--radius-md); font-size: 0.875rem; color: var(--text-primary); line-height: 1.6; white-space: pre-wrap; max-height: 300px; overflow-y: auto;">PASSPORT
+Republic of India
+
+Type: P
+Country Code: IND
+Passport No: A1234567
+
+Surname: DOE
+Given Name: JOHN
+Nationality: INDIAN
+Sex: M
+Date of Birth: 15/06/1990
+Place of Birth: MUMBAI
+
+Date of Issue: 15/03/2019
+Date of Expiry: 14/03/2029
+Place of Issue: MUMBAI</div>
+        <div class="modal-actions mt-lg">
+          <button class="btn btn-secondary btn-block" onclick="hideModal('ocr-modal')">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- One-time theme reset -->
+  <script>
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+  <script>
+    function setReminder() {
+      alert('Reminder settings will open');
+    }
+
+    function viewOCR() {
+      showModal('ocr-modal');
+    }
+
+    function findSimilar() {
+      const category = document.getElementById('doc-detail-category')?.textContent || 'Identity';
+      window.location.href = `search.html?q=${encodeURIComponent(category)}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <title>App Permissions - Sevak</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Page Header -->
+    <header class="page-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1>App Permissions</h1>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Permissions Content -->
+    <div class="permissions-container">
+      <!-- Info Card -->
+      <div class="ai-summary-card mb-lg">
+        <div class="ai-summary-header">
+          <span>🔐</span>
+          <span>Your Privacy Matters</span>
+        </div>
+        <p class="ai-summary-content">
+          Sevak only requests permissions that are essential for the app's core functionality. We believe in minimal data access and maximum privacy.
+        </p>
+      </div>
+
+      <!-- Section: Allowed Permissions -->
+      <h3 style="font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--success); margin-bottom: var(--spacing-md); padding-left: var(--spacing-sm);">
+        ✅ Permissions We Use
+      </h3>
+
+      <!-- Camera Permission -->
+      <div class="permission-card allowed">
+        <div class="permission-icon">📸</div>
+        <div class="permission-content">
+          <div class="permission-title">Camera</div>
+          <div class="permission-desc">
+            Required to scan and capture documents directly within the app. Camera access is only used when you actively choose to scan a document.
+          </div>
+        </div>
+      </div>
+
+      <!-- Photos / Media Permission -->
+      <div class="permission-card allowed">
+        <div class="permission-icon">🖼️</div>
+        <div class="permission-content">
+          <div class="permission-title">Photos / Media / Files</div>
+          <div class="permission-desc">
+            Allows you to import existing photos of documents from your gallery. Also used to save exported PDFs and backups to your device storage.
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications Permission -->
+      <div class="permission-card allowed">
+        <div class="permission-icon">🔔</div>
+        <div class="permission-content">
+          <div class="permission-title">Notifications</div>
+          <div class="permission-desc">
+            Used to send you timely reminders about expiring documents. You can customize or disable notifications anytime in settings.
+          </div>
+        </div>
+      </div>
+
+      <!-- Internet Permission -->
+      <div class="permission-card allowed">
+        <div class="permission-icon">🌐</div>
+        <div class="permission-content">
+          <div class="permission-title">Internet Access</div>
+          <div class="permission-desc">
+            Required for optional cloud backup (Google Drive), AI processing improvements, and app updates. All data is encrypted during transmission.
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Denied Permissions -->
+      <h3 style="font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--danger); margin: var(--spacing-xl) 0 var(--spacing-md); padding-left: var(--spacing-sm);">
+        🚫 Permissions We DO NOT Request
+      </h3>
+
+      <!-- No SMS -->
+      <div class="permission-card denied">
+        <div class="permission-icon">💬</div>
+        <div class="permission-content">
+          <div class="permission-title">SMS Reading</div>
+          <div class="permission-desc">
+            <strong>We do NOT read your SMS messages.</strong> Sevak never accesses, reads, or processes any text messages on your device.
+          </div>
+        </div>
+      </div>
+
+      <!-- No WhatsApp Scraping -->
+      <div class="permission-card denied">
+        <div class="permission-icon">📱</div>
+        <div class="permission-content">
+          <div class="permission-title">Background App Access</div>
+          <div class="permission-desc">
+            <strong>We do NOT scrape WhatsApp or other apps.</strong> Document imports only happen when you explicitly share files to Sevak using Android's share feature.
+          </div>
+        </div>
+      </div>
+
+      <!-- No Contacts -->
+      <div class="permission-card denied">
+        <div class="permission-icon">👥</div>
+        <div class="permission-content">
+          <div class="permission-title">Contacts</div>
+          <div class="permission-desc">
+            <strong>We do NOT access your contacts.</strong> Sevak does not read, store, or share any contact information from your phone.
+          </div>
+        </div>
+      </div>
+
+      <!-- No Location -->
+      <div class="permission-card denied">
+        <div class="permission-icon">📍</div>
+        <div class="permission-content">
+          <div class="permission-title">Location</div>
+          <div class="permission-desc">
+            <strong>We do NOT track your location.</strong> Sevak does not require or use any location data for its functionality.
+          </div>
+        </div>
+      </div>
+
+      <!-- No Call Logs -->
+      <div class="permission-card denied">
+        <div class="permission-icon">📞</div>
+        <div class="permission-content">
+          <div class="permission-title">Call Logs</div>
+          <div class="permission-desc">
+            <strong>We do NOT access call history.</strong> Sevak has no need for and does not request access to your call logs.
+          </div>
+        </div>
+      </div>
+
+      <!-- Play Store Compliance Badge -->
+      <div class="compliance-badge">
+        <span style="font-size: 1.5rem;">✓</span>
+        <div>
+          <div style="font-weight: 700;">Google Play Store Compliant</div>
+          <div style="font-size: 0.8125rem; font-weight: 400; opacity: 0.9;">Follows all Play Store policies & guidelines</div>
+        </div>
+      </div>
+
+      <!-- Data Handling Card -->
+      <div class="card mt-lg">
+        <h3 class="card-title mb-md">📊 How We Handle Your Data</h3>
+        <ul style="color: var(--text-secondary); font-size: 0.9375rem; padding-left: var(--spacing-lg); line-height: 2;">
+          <li><strong>Local First:</strong> Documents are stored locally on your device</li>
+          <li><strong>Encrypted:</strong> All data is encrypted at rest and in transit</li>
+          <li><strong>Your Control:</strong> Export or delete your data anytime</li>
+          <li><strong>No Selling:</strong> We never sell your data to third parties</li>
+          <li><strong>Minimal Collection:</strong> We only collect what's necessary</li>
+        </ul>
+      </div>
+
+      <!-- Security Features Card -->
+      <div class="card mt-lg mb-lg">
+        <h3 class="card-title mb-md">🛡️ Security Features</h3>
+        <div class="doc-list">
+          <div class="doc-item">
+            <div class="doc-thumb">🔐</div>
+            <div class="doc-info">
+              <div class="doc-title">End-to-End Encryption</div>
+              <div class="doc-meta">Your documents are encrypted locally</div>
+            </div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-thumb">👆</div>
+            <div class="doc-info">
+              <div class="doc-title">Biometric Authentication</div>
+              <div class="doc-meta">Fingerprint and face unlock support</div>
+            </div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-thumb">⏱️</div>
+            <div class="doc-info">
+              <div class="doc-title">Auto-Lock</div>
+              <div class="doc-meta">App locks automatically when idle</div>
+            </div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-thumb">🚨</div>
+            <div class="doc-info">
+              <div class="doc-title">Secure Backup</div>
+              <div class="doc-meta">Encrypted cloud backups to Google Drive</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="card mb-lg">
+        <h3 class="card-title mb-md">📧 Questions About Privacy?</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: var(--spacing-md);">
+          If you have any questions about how Sevak handles your data, please reach out to us.
+        </p>
+        <button class="btn btn-outline btn-block" onclick="contactSupport()">
+          Contact Privacy Team
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- One-time theme reset -->
+  <script>
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+  <script>
+    function contactSupport() {
+      alert('Email: privacy@sevakapp.com');
+    }
+  </script>
+</body>
+</html>

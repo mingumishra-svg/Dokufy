@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Add Document - Sevak</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Page Header -->
+    <header class="page-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1>Add Document</h1>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Add Options -->
+    <div class="add-options">
+      <!-- Camera Scan -->
+      <a href="scan.html" class="add-option">
+        <div class="add-option-icon">📸</div>
+        <div class="add-option-content">
+          <div class="add-option-title">Camera Scan</div>
+          <div class="add-option-desc">Take a photo of your document using camera</div>
+        </div>
+        <span class="doc-arrow">›</span>
+      </a>
+
+      <!-- Import from Gallery -->
+      <a href="review.html" class="add-option">
+        <div class="add-option-icon">🖼️</div>
+        <div class="add-option-content">
+          <div class="add-option-title">Import from Gallery</div>
+          <div class="add-option-desc">Select an existing photo from your gallery</div>
+        </div>
+        <span class="doc-arrow">›</span>
+      </a>
+
+      <!-- WhatsApp Safe Share -->
+      <div class="add-option" onclick="handleWhatsAppShare()">
+        <div class="add-option-icon" style="background: linear-gradient(135deg, #25D366, #128C7E);">💬</div>
+        <div class="add-option-content">
+          <div class="add-option-title">Share from Apps</div>
+          <div class="add-option-desc">Import documents shared via WhatsApp, Email, etc.</div>
+        </div>
+        <span class="doc-arrow">›</span>
+      </div>
+    </div>
+
+    <!-- Info Card -->
+    <div class="card" style="margin: var(--spacing-md);">
+      <div class="ai-summary-header">
+        <span>✨</span>
+        <span>AI-Powered Processing</span>
+      </div>
+      <p class="ai-summary-content">
+        Sevak uses advanced AI to automatically extract text, detect document type, and suggest categories. Your documents are processed locally and securely.
+      </p>
+    </div>
+
+    <!-- Tips Card -->
+    <div class="card" style="margin: var(--spacing-md);">
+      <h3 class="card-title mb-md">💡 Tips for Best Results</h3>
+      <ul style="color: var(--text-secondary); font-size: 0.9375rem; padding-left: var(--spacing-lg); line-height: 1.8;">
+        <li>Ensure good lighting when scanning</li>
+        <li>Keep the document flat and avoid shadows</li>
+        <li>Capture the entire document within the frame</li>
+        <li>For multi-page documents, scan each page separately</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- One-time theme reset -->
+  <script>
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+  <script>
+    function handleWhatsAppShare() {
+      // Simulate receiving shared document
+      alert('This feature allows importing documents shared from other apps like WhatsApp, Email, etc. On Android, use the system share feature to send documents to Sevak.');
+      // In real app, this would be handled by Android's share intent
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <title>Reminders - Sevak</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app-container has-bottom-nav">
+    <!-- Page Header -->
+    <header class="page-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1>Reminders</h1>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Reminders Content -->
+    <div style="padding: var(--spacing-md);">
+      <!-- Urgent Section -->
+      <div class="card mb-lg" style="border-left: 3px solid var(--danger);">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" style="color: var(--danger);">🚨 Urgent (< 15 days)</h2>
+            <p class="card-subtitle">Requires immediate attention</p>
+          </div>
+        </div>
+        <div class="doc-list">
+          <a href="doc.html?id=2" class="doc-item">
+            <div class="doc-thumb">🛡️</div>
+            <div class="doc-info">
+              <div class="doc-title">Car Insurance Policy</div>
+              <div class="doc-meta">
+                <span>Insurance</span>
+                <span>•</span>
+                <span class="doc-badge danger">10 days left</span>
+              </div>
+            </div>
+            <span class="doc-arrow">›</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Warning Section -->
+      <div class="card mb-lg" style="border-left: 3px solid var(--warning);">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" style="color: var(--warning);">⚠️ Expiring Soon (15-45 days)</h2>
+            <p class="card-subtitle">Plan for renewal</p>
+          </div>
+        </div>
+        <div class="doc-list" id="reminders-list">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Upcoming Section -->
+      <div class="card mb-lg" style="border-left: 3px solid var(--info);">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" style="color: var(--info);">📅 Upcoming (45-90 days)</h2>
+            <p class="card-subtitle">On your radar</p>
+          </div>
+        </div>
+        <div class="doc-list">
+          <a href="doc.html?id=4" class="doc-item">
+            <div class="doc-thumb">🛡️</div>
+            <div class="doc-info">
+              <div class="doc-title">Health Insurance Card</div>
+              <div class="doc-meta">
+                <span>Insurance</span>
+                <span>•</span>
+                <span class="doc-badge warning">42 days left</span>
+              </div>
+            </div>
+            <span class="doc-arrow">›</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Notification Settings -->
+      <div class="card">
+        <h3 class="card-title mb-md">🔔 Notification Settings</h3>
+        <div class="toggle-wrapper mb-md">
+          <div>
+            <div class="toggle-label">Push Notifications</div>
+            <div class="toggle-description">Get notified about expiring documents</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="toggle-wrapper">
+          <div>
+            <div class="toggle-label">Email Reminders</div>
+            <div class="toggle-description">Weekly digest of upcoming expirations</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="add.html" class="nav-item">
+        <span class="nav-icon">➕</span>
+        <span>Add</span>
+      </a>
+      <a href="assistant.html" class="nav-item">
+        <span class="nav-icon">🎤</span>
+        <span>Assistant</span>
+      </a>
+      <a href="reminders.html" class="nav-item active">
+        <span class="nav-icon">🔔</span>
+        <span>Reminders</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- One-time theme reset -->
+  <script>
+    if (!localStorage.getItem('sevak_theme_v2')) {
+      localStorage.removeItem('sevak_theme');
+      localStorage.setItem('sevak_theme_v2', 'true');
+    }
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
