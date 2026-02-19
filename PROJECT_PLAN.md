@@ -1,15 +1,15 @@
-# SEVAK - AI Document Assistant
+# DOKUFY - AI Document Assistant
 ## Complete Project Plan & Technical Specification
 
 ---
 
 ## 1. APP OVERVIEW
 
-**App Name:** Sevak - AI Document Assistant
-**Tagline:** "Aapke Documents Ka Digital Sevak"
+**App Name:** Dokufy - AI Document Assistant
+**Tagline:** "Your Smart Document Companion"
 **Target Platform:** Android (API 24+, Android 7.0+)
-**Primary Language:** Hindi + English (Bilingual)
-**Target Audience:** Indian users managing personal documents
+**Primary Language:** English (Multi-language support planned)
+**Target Audience:** Global users managing personal documents
 
 ---
 
@@ -20,7 +20,7 @@
 | Feature | Description | Priority |
 |---------|-------------|----------|
 | Document Scanning | Camera-based document capture with edge detection | P0 |
-| OCR Text Extraction | Extract text from scanned documents (Hindi + English) | P0 |
+| OCR Text Extraction | Extract text from scanned documents (Multi-language) | P0 |
 | Document Storage | Local encrypted storage for documents | P0 |
 | Category Management | Auto & manual categorization (10+ categories) | P0 |
 | Expiry Tracking | Track document expiry dates | P0 |
@@ -133,15 +133,15 @@
 ## 4. PROJECT STRUCTURE
 
 ```
-Sevak-App/
+Dokufy/
 ├── app/
 │   ├── src/
 │   │   ├── main/
-│   │   │   ├── java/com/sevak/app/
+│   │   │   ├── java/com/dokufy/app/
 │   │   │   │   ├── data/
 │   │   │   │   │   ├── local/
 │   │   │   │   │   │   ├── database/
-│   │   │   │   │   │   │   ├── SevakDatabase.kt
+│   │   │   │   │   │   │   ├── DokufyDatabase.kt
 │   │   │   │   │   │   │   ├── dao/
 │   │   │   │   │   │   │   └── entities/
 │   │   │   │   │   │   └── datastore/
@@ -152,8 +152,7 @@ Sevak-App/
 │   │   │   │   │
 │   │   │   │   ├── domain/
 │   │   │   │   │   ├── model/
-│   │   │   │   │   ├── repository/
-│   │   │   │   │   └── usecase/
+│   │   │   │   │   │   └── usecase/
 │   │   │   │   │
 │   │   │   │   ├── presentation/
 │   │   │   │   │   ├── ui/
@@ -188,12 +187,11 @@ Sevak-App/
 │   │   │   │   │
 │   │   │   │   ├── util/
 │   │   │   │   │
-│   │   │   │   └── SevakApplication.kt
+│   │   │   │   └── DokufyApplication.kt
 │   │   │   │
 │   │   │   ├── res/
 │   │   │   │   ├── drawable/
 │   │   │   │   ├── values/
-│   │   │   │   ├── values-hi/  (Hindi strings)
 │   │   │   │   └── xml/
 │   │   │   │
 │   │   │   └── AndroidManifest.xml
@@ -269,7 +267,6 @@ data class DocumentEntity(
 data class CategoryEntity(
     @PrimaryKey val id: String,
     val name: String,
-    val nameHindi: String,
     val icon: String,
     val color: String,
     val documentCount: Int = 0,
@@ -416,8 +413,8 @@ Check Lock Status
 ## 10. PLAY STORE REQUIREMENTS
 
 ### App Details
-- App Name: Sevak - AI Document Assistant
-- Package: com.sevak.app
+- App Name: Dokufy - AI Document Assistant
+- Package: com.dokufy.app
 - Category: Productivity
 - Content Rating: Everyone
 - Price: Free (with optional premium)
@@ -459,8 +456,8 @@ Week 13:    Play Store Submission
 ## 12. TEAM & CONTACTS
 
 **Project Lead:** Amit Kumar
-**Repository:** github.com/amitkumarmech/Sevak-App
-**Design Reference:** sevak-mock/ folder
+**Repository:** github.com/amitkumarmech/Dokufy
+**Design Reference:** design/mockups/ folder
 
 ---
 

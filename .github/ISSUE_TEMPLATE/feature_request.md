@@ -1,6 +1,6 @@
 ---
 name: Feature Request
-about: Suggest a new feature for Sevak
+about: Suggest a new feature for Dokufy
 title: '[FEATURE] '
 labels: enhancement
 assignees: ''

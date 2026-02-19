@@ -1,11 +1,11 @@
-# Sevak - AI Document Assistant
+# Dokufy - AI Document Assistant
 
 <p align="center">
-  <img src="design/icons/app_icon.png" alt="Sevak Logo" width="120" height="120">
+  <img src="design/icons/app_icon.png" alt="Dokufy Logo" width="120" height="120">
 </p>
 
 <p align="center">
-  <strong>Aapke Documents Ka Digital Sevak</strong>
+  <strong>Your Smart Document Companion</strong>
 </p>
 
 <p align="center">
@@ -20,13 +20,13 @@
 
 ## Overview
 
-**Sevak** is a modern, AI-powered document management app designed specifically for Indian users. It helps you scan, organize, and manage all your important documents with intelligent features like auto-categorization, expiry reminders, and voice assistance.
+**Dokufy** is a modern, AI-powered document management app that helps you scan, organize, and manage all your important documents with intelligent features like auto-categorization, expiry reminders, and voice assistance. Built for global users with privacy-first approach.
 
 ## Features
 
 ### Core Features
 - **Smart Document Scanning** - Camera-based scanning with automatic edge detection
-- **OCR Text Extraction** - Extract text from documents (Hindi + English support)
+- **OCR Text Extraction** - Extract text from documents (Multi-language support)
 - **Auto-Categorization** - AI automatically detects document type
 - **Expiry Tracking** - Never miss document renewals
 - **Smart Reminders** - Push notifications before expiry
@@ -83,8 +83,8 @@ Coming soon...
 
 1. Clone the repository
 ```bash
-git clone https://github.com/amitkumarmech/Sevak-App.git
-cd Sevak-App
+git clone https://github.com/amitkumarmech/Dokufy.git
+cd Dokufy
 ```
 
 2. Open in Android Studio (Hedgehog or later)
@@ -102,7 +102,7 @@ GEMINI_API_KEY=your_gemini_api_key
 ## Project Structure
 
 ```
-app/src/main/java/com/sevak/app/
+app/src/main/java/com/dokufy/app/
 ├── data/           # Data layer (Room, API, Repository)
 ├── domain/         # Business logic (UseCases, Models)
 ├── presentation/   # UI layer (Compose, ViewModels)
@@ -161,4 +161,4 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file.
 
 ---
 
-<p align="center">Made with ❤️ in India</p>
+<p align="center">Made with ❤️ for everyone</p>

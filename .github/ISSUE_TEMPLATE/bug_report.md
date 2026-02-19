@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug to help us improve Sevak
+about: Report a bug to help us improve Dokufy
 title: '[BUG] '
 labels: bug
 assignees: ''

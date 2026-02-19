@@ -1,11 +1,10 @@
-# Sevak Design System
+# Dokufy Design System
 
 ## Brand Identity
 
 ### App Name
-- **English:** Sevak
-- **Hindi:** सेवक
-- **Tagline:** "Aapke Documents Ka Digital Sevak"
+- **Name:** Dokufy
+- **Tagline:** "Your Smart Document Companion"
 
 ### Logo Concept
 - Modern, clean design
@@ -17,7 +16,7 @@
 ### Primary Colors (Dark Theme - Default)
 
 ```kotlin
-object SevakColors {
+object DokufyColors {
     // Accent Gradient
     val Accent1 = Color(0xFF6C5CE7)  // Purple
     val Accent2 = Color(0xFFA855F7)  // Violet
@@ -46,7 +45,7 @@ object SevakColors {
 ### Light Theme Colors
 
 ```kotlin
-object SevakColorsLight {
+object DokufyColorsLight {
     val BgPrimary = Color(0xFFFFFFFF)
     val BgSecondary = Color(0xFFFAFAFA)
     val BgCard = Color(0xFFFFFFFF)

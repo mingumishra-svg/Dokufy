@@ -2,7 +2,7 @@
 
 ## Overview
 
-Sevak follows **Clean Architecture** principles combined with **MVVM** pattern for the presentation layer.
+Dokufy follows **Clean Architecture** principles combined with **MVVM** pattern for the presentation layer.
 
 ## Architecture Layers
 
