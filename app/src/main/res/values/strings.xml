@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dokufy</string>
+    <string name="tagline">Your Smart Document Companion</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_reminders">Reminders</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Actions -->
+    <string name="action_scan">Scan Document</string>
+    <string name="action_share">Share</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_export_pdf">Export PDF</string>
+
+    <!-- Categories -->
+    <string name="category_identity">Identity</string>
+    <string name="category_insurance">Insurance</string>
+    <string name="category_tax">Tax</string>
+    <string name="category_medical">Medical</string>
+    <string name="category_education">Education</string>
+    <string name="category_financial">Financial</string>
+    <string name="category_legal">Legal</string>
+    <string name="category_property">Property</string>
+    <string name="category_vehicle">Vehicle</string>
+    <string name="category_other">Other</string>
+
+    <!-- AI Assistant -->
+    <string name="assistant_title">AI Assistant</string>
+    <string name="assistant_placeholder">Ask anything about your documents…</string>
+
+    <!-- Settings -->
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="settings_biometric">Biometric Lock</string>
+    <string name="settings_backup">Backup</string>
+    <string name="settings_restore">Restore</string>
+
+    <!-- Empty States -->
+    <string name="empty_documents">No documents yet</string>
+    <string name="empty_reminders">No reminders</string>
+    <string name="empty_search">No results found</string>
+</resources>
